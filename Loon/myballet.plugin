@@ -1,5 +1,11 @@
+#!name=月月芭蕾 iOS 16 修复
+#!desc=改写 myballet.co.kr JS 分包中的 static{} 静态块，修复 iOS 16.3 及以下卡在骨架屏的问题
+#!author=zyu0090
+#!openUrl=https://www.myballet.co.kr
+#!system=iOS
+
 [Script]
-http-response ^https:\/\/www\.myballet\.co\.kr\/_next\/static\/chunks\/.*\.js$ script-path=myballet-ios16-fix.js, requires-body=true, tag=MyBallet-iOS16
+http-response ^https:\/\/www\.myballet\.co\.kr\/_next\/static\/chunks\/.*\.js$ script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/myballet-ios16-fix.js, requires-body=true, max-size=0, timeout=10, tag=月月芭蕾-iOS16修复
 
 [MITM]
 hostname = www.myballet.co.kr
