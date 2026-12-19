@@ -1,0 +1,5 @@
+[Script]
+http-response ^https:\/\/www\.myballet\.co\.kr\/_next\/static\/chunks\/.*\.js$ script-path=myballet-ios16-fix.js, requires-body=true, tag=MyBallet-iOS16
+
+[MITM]
+hostname = www.myballet.co.kr
