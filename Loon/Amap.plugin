@@ -5,7 +5,7 @@
 #!openUrl = https://apps.apple.com/app/id461703208
 #!icon = https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/amap.png
 #!tag = 去广告
-#!date = 2026-12-27 17:15:00
+#!date = 2026-12-27 17:27:00
 
 [Rule]
 DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
@@ -25,6 +25,8 @@ DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
 ^https?:\/\/.*\.amap\.com\/ws\/shield\/search_poi\/homepage\? response-body-json-del history_tags data.history_tags
 # 搜索页优惠券、广告提示与营销推广
 ^https?:\/\/.*\.amap\.com\/ws\/shield\/(?:search\/common\/coupon\/info|search_poi\/tips_adv|search_business\/process\/marketingOperationStructured) reject-dict
+# 搜索联想地点下方的购票/房产等附加推广条（如「订客车票 高德全程伴您便捷出行」，仅删 tip.product_vo，保留所有正常地点建议）
+^https?:\/\/.*\.amap\.com\/ws\/shield\/(?:search_business\/process\/middleLayer|search_poi)\/sug(?:\?|$) response-body-json-jq 'if (.tip_list | type) == "array" then .tip_list |= map(if (.tip | type) == "object" then .tip |= del(.product_vo) else . end) else . end'
 # Tip 请求
 ^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information reject-200
 # 通用广告请求
