@@ -25,8 +25,6 @@ DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
 ^https?:\/\/.*\.amap\.com\/ws\/shield\/search_poi\/homepage\? response-body-json-del history_tags data.history_tags
 # 搜索页优惠券、广告提示与营销推广
 ^https?:\/\/.*\.amap\.com\/ws\/shield\/(?:search\/common\/coupon\/info|search_poi\/tips_adv|search_business\/process\/marketingOperationStructured) reject-dict
-# 搜索联想下拉里的票务/商业推广条（如「订客车票」）
-response if ${url} ~= /^https:\/\/(?:info|m5)\.amap\.com\/ws\/shield\/(?:search_business\/process\/middleLayer|search(?:_poi)?)\/sug\?/i then response.json.jq("if (.tip_list | type) == \"array\" then .tip_list |= map(select(.tip.task_tag == \"common_content_general\" or .tip.task_tag == \"sp\")) else . end")
 # Tip 请求
 ^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information reject-200
 # 通用广告请求
