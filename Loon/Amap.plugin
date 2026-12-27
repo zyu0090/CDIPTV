@@ -1,5 +1,5 @@
 #!name = 高德地图去广告
-#!desc = 基于 ddgksf2013 AmapAds 整合的 Loon 原生插件；去除开屏、信息流、推广卡片及首页底部「回家 / 去单位 / 添加常去地点」卡片
+#!desc = 过滤高德地图广告
 #!author = zyu0090[https://github.com/zyu0090] (based on @ddgksf2013)
 #!homepage = https://github.com/zyu0090/CDIPTV
 #!openUrl = https://apps.apple.com/app/id461703208
