@@ -1,0 +1,54 @@
+#!name = 高德地图去广告
+#!desc = 基于 ddgksf2013 AmapAds 整合的 Loon 原生插件；去除开屏、信息流、推广卡片及首页底部「回家 / 去单位 / 添加常去地点」卡片
+#!author = zyu0090[https://github.com/zyu0090] (based on @ddgksf2013)
+#!homepage = https://github.com/zyu0090/CDIPTV
+#!openUrl = https://apps.apple.com/app/id461703208
+#!icon = https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/amap.png
+#!tag = 去广告
+#!date = 2026-12-27 15:47:00
+
+[Rule]
+DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
+
+[Rewrite]
+# 开屏请求
+^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen reject-200
+# 首页底部信息流
+^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ reject-dict
+# 路线规划下方广告
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\? reject-dict
+# Tip 请求
+^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information reject-200
+# 通用广告请求
+^https?:\/\/.*\.amap\.com\/ws\/asa\/ads_attribution reject
+# 搜索框 scene
+^https?:\/\/.*\.amap\.com\/ws\/shield\/scene\/recommend reject-dict
+# 首页左上角 gif
+^https?:\/\/.*\.amap\.com\/uploadimg\/\w+\.gif reject-img
+# 左下天气
+^https?:\/\/.*\.amap\.com\/ws\/valueadded\/weather reject-dict
+
+[Script]
+# AMDC 处理
+http-response ^http:\/\/amdc\.m\.taobao\.com script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js, requires-body=true, timeout=10, tag=高德-AMDC处理
+# 首页底部卡片（移除常去地点 FrequentLocation 与登录/推广卡片，仅保留继续导航）
+http-response ^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/amap_hide_frequent.js, requires-body=true, timeout=10, tag=高德-首页底部隐藏常去地点
+# 底部 tab 栏角标
+http-response ^https?:\/\/.*\.amap\.com\/ws\/message\/notice\/list script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-底部Tab角标
+# 首页右中广告
+http-response ^https?:\/\/.*\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-首页右中广告
+# 附近页面
+http-response ^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/nearbyrec_smart script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-附近页面净化
+# 打车页面处理
+http-response ^https?:\/\/.*\.amap\.com\/ws\/promotion-web\/resource script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-打车页面净化
+# 开屏广告
+http-response ^https?:\/\/.*\.amap\.com\/ws\/valueadded\/alimama\/splash_screen script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-开屏广告净化
+# 首页顶部推广
+http-response ^https?:\/\/.*\.amap\.com\/ws\/msgbox\/pull script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-首页顶部推广
+# 我的页面
+http-response ^https?:\/\/.*\.amap\.com\/ws\/shield\/dsp\/profile\/index\/nodefaas script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-我的页面净化
+# 搜索框热词
+http-response ^https?:\/\/.*\.amap\.com\/ws\/shield\/search\/new_hotword script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-搜索框热词
+
+[MitM]
+hostname = m5.amap.com, m5-zb.amap.com, center.amap.com, amap-aos-info-nogw.amap.com, ai.amap.com
