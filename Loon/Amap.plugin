@@ -5,7 +5,7 @@
 #!openUrl = https://apps.apple.com/app/id461703208
 #!icon = https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/amap.png
 #!tag = 去广告
-#!date = 2026-12-27 15:47:00
+#!date = 2026-12-27 16:00:00
 
 [Rule]
 DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
@@ -31,8 +31,8 @@ DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
 [Script]
 # AMDC 处理
 http-response ^http:\/\/amdc\.m\.taobao\.com script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js, requires-body=true, timeout=10, tag=高德-AMDC处理
-# 首页底部卡片（移除常去地点 FrequentLocation 与登录/推广卡片，仅保留继续导航）
-http-response ^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/amap_hide_frequent.js, requires-body=true, timeout=10, tag=高德-首页底部隐藏常去地点
+# 首页底部卡片（移除常去地点 FrequentLocation 并用官方签名零内容卡占位，仅保留继续导航）
+http-response ^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page(?:\?|$) script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/amap_hide_frequent.js, requires-body=true, timeout=10, tag=高德-首页底部隐藏常去地点
 # 底部 tab 栏角标
 http-response ^https?:\/\/.*\.amap\.com\/ws\/message\/notice\/list script-path=https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amap.js, requires-body=true, timeout=10, tag=高德-底部Tab角标
 # 首页右中广告
