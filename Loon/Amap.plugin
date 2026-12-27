@@ -5,7 +5,7 @@
 #!openUrl = https://apps.apple.com/app/id461703208
 #!icon = https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/amap.png
 #!tag = 去广告
-#!date = 2026-12-27 17:33:00
+#!date = 2026-12-27 17:38:00
 
 [Rule]
 DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
@@ -25,8 +25,8 @@ DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
 ^https?:\/\/.*\.amap\.com\/ws\/shield\/search_poi\/homepage\? response-body-json-del history_tags data.history_tags
 # 搜索页优惠券、广告提示与营销推广
 ^https?:\/\/.*\.amap\.com\/ws\/shield\/(?:search\/common\/coupon\/info|search_poi\/tips_adv|search_business\/process\/marketingOperationStructured) reject-dict
-# 搜索联想地点下方的购票/酒店预订/房产等附加推广条（仅删 tip.product_vo 与 tip.product_info，保留所有正常地点建议）
-^https?:\/\/.*\.amap\.com\/ws\/shield\/(?:search_business\/process\/middleLayer|search_poi)\/sug(?:\?|$) response-body-json-jq 'if (.tip_list | type) == "array" then .tip_list |= map(if (.tip | type) == "object" then .tip |= del(.product_vo, .product_info) else . end) else . end'
+# 搜索联想地点下方的购票/酒店预订/房产推广条（product_vo/product_info）与标题旁商业小标（预订/订票/团购 goods_tag），保留正常地点与「距离最近」等实用标签
+^https?:\/\/.*\.amap\.com\/ws\/shield\/(?:search_business\/process\/middleLayer|search_poi)\/sug(?:\?|$) response-body-json-jq 'if (.tip_list | type) == "array" then .tip_list |= map(if (.tip | type) == "object" then .tip |= (del(.product_vo, .product_info) | if (.name_tags | type) == "array" then .name_tags |= map(select((type == "object" and (.extType == "goods_tag" or ((.value // "" | tostring) | test("预订|订票|团购|可订|优惠|领券|特价|购票")))) | not)) else . end) else . end) else . end'
 # Tip 请求
 ^https?:\/\/.*\.amap\.com\/ws\/boss\/order_web\/\w{8}_information reject-200
 # 通用广告请求
