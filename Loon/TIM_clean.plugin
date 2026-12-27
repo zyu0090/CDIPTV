@@ -1,10 +1,11 @@
 #!name = TIM 净化
-#!desc = 屏蔽 TIM 后台高频埋点、广告与内嵌腾讯视频 SDK 组件（保留天气、空间与核心聊天）
+#!desc = TIM 净化
 #!author = zyu0090[https://github.com/zyu0090]
 #!homepage = https://github.com/zyu0090/CDIPTV
 #!openUrl = https://apps.apple.com/app/id1175213887
+#!icon = https://tim.qq.com/img/logo_white.png
 #!tag = 去广告
-#!date = 2026-12-27 22:20:00
+#!date = 2026-12-27 22:26:00
 
 [Rule]
 # 广告
@@ -29,3 +30,6 @@ DOMAIN, v.streaming.qq.com, REJECT
 DOMAIN, wuji.video.qq.com, REJECT
 DOMAIN, wup.imtt.qq.com, REJECT
 DOMAIN, inews.gtimg.com, REJECT
+
+# 后台定位 SDK 配置（保留 lbs.map.qq.com 以防在 TIM 里手动发定位）
+DOMAIN, cc.map.qq.com, REJECT
