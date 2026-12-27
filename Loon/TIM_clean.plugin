@@ -5,7 +5,7 @@
 #!openUrl = https://apps.apple.com/app/id1175213887
 #!icon = https://tim.qq.com/img/logo_white.png
 #!tag = 去广告
-#!date = 2026-12-27 22:26:00
+#!date = 2026-12-27 22:32:00
 
 [Rule]
 # 广告
@@ -21,6 +21,7 @@ DOMAIN, rumt-zh.com, REJECT
 DOMAIN, trace.qq.com, REJECT
 DOMAIN, snowflake.qq.com, REJECT
 DOMAIN, data.ab.qq.com, REJECT
+DOMAIN, x.research.qq.com, REJECT
 
 # 内嵌腾讯视频 SDK / 看点 / TBS 组件（不含天气与空间）
 DOMAIN, sdkconfig.video.qq.com, REJECT
