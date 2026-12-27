@@ -4,7 +4,7 @@
 #!homepage = https://github.com/zyu0090/CDIPTV
 #!tag = 去广告
 #!loon_version = 3.5.4(1028)
-#!date = 2026-12-27 15:10:00
+#!date = 2026-12-27 15:20:00
 
 [Rule]
 # 支付宝 HTTPDNS / 私有长连接 / QUIC 降级回标准 HTTPS（使 mobilegw.alipay.com/mgw.htm 可被 MITM）
@@ -20,6 +20,13 @@ AND, ((DOMAIN, mobilegw.alipay.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
 AND, ((DOMAIN, mobilegw-sibling.alipay.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
 AND, ((DOMAIN, mobilegw.alipay.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
 AND, ((DOMAIN, mobilegw-sibling.alipay.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+# 封堵支付宝内置/缓存的纯 IP 非 HTTPS(MMTP) 与 QUIC 443 直连，彻底逼回标准 HTTPS mobilegw/mgw.htm
+AND, ((IP-CIDR, 203.209.224.0/19, no-resolve), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((IP-CIDR, 110.75.255.0/24, no-resolve), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((IP-CIDR, 119.42.231.0/24, no-resolve), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
+AND, ((IP-CIDR, 203.209.224.0/19, no-resolve), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((IP-CIDR, 110.75.255.0/24, no-resolve), (PROTOCOL, QUIC)), REJECT-NO-DROP
+AND, ((IP-CIDR, 119.42.231.0/24, no-resolve), (PROTOCOL, QUIC)), REJECT-NO-DROP
 
 # 支付宝灯火/千问与驴充充第三方聚合广告域
 DOMAIN, adgw.alipay.com, REJECT-NO-DROP
