@@ -5,7 +5,7 @@
 #!icon = https://www.lbbtech.com/AppUpload/Image/d685d22b94d5473e8c9c1103616271f0.png
 #!tag = 去广告
 #!loon_version = 3.5.4(1028)
-#!date = 2026-12-27 15:40:00
+#!date = 2026-12-27 15:52:00
 
 [Rule]
 # 支付宝 HTTPDNS / 私有长连接 / QUIC 降级回标准 HTTPS（确保 mobilegw/mgw.htm 进入 MITM）
@@ -26,20 +26,27 @@ AND, ((IP-CIDR, 203.209.224.0/19, no-resolve), (PROTOCOL, QUIC)), REJECT-NO-DROP
 AND, ((IP-CIDR, 110.75.255.0/24, no-resolve), (PROTOCOL, QUIC)), REJECT-NO-DROP
 AND, ((IP-CIDR, 119.42.231.0/24, no-resolve), (PROTOCOL, QUIC)), REJECT-NO-DROP
 
-# 驴充充实测触发的广告域名
-DOMAIN, adgw.alipay.com, REJECT-NO-DROP
+# 驴充充第三方聚合广告与支付宝广告/日志域名
 DOMAIN-SUFFIX, zhishustar.com, REJECT-NO-DROP
+DOMAIN, adgw.alipay.com, REJECT-NO-DROP
+DOMAIN-SUFFIX, mdap.alipay.com, REJECT-NO-DROP
+DOMAIN, rtms.alipay.com, REJECT-NO-DROP
+DOMAIN-KEYWORD, loggw.alipay.com, REJECT-NO-DROP
 
 # 保障主业务直连
 DOMAIN, mobilegw.alipay.com, DIRECT
 DOMAIN, mobilegw-sibling.alipay.com, DIRECT
+DOMAIN, appapi.lvcchong.com, DIRECT
 
 [Rewrite]
 # 阻止 mobilegw 升级回 HTTP/3 (QUIC)
 ^https?:\/\/mobilegw\.alipay\.com\/mgw\.htm response-header-replace Alt-Svc clear
+# 驴充充自家弹窗/活动广告下发与展示计数（纯重写，不走 JS）
+^https?:\/\/appapi\.lvcchong\.com\/appBaseApi\/getByAdvertisementManage reject-dict
+^https?:\/\/appapi\.lvcchong\.com\/appBaseApi\/insertAdvertisementDisplayLimit reject-dict
 
 [Script]
 http-request ^https?:\/\/mobilegw\.alipay\.com\/mgw\.htm(\?|$) script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/lvcchong_remove_ads.js, requires-body=true, timeout=10, tag=驴充充-支付宝小程序开屏与灯火广告净化
 
 [MitM]
-hostname = mobilegw.alipay.com
+hostname = mobilegw.alipay.com, appapi.lvcchong.com
