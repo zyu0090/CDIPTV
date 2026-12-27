@@ -1,12 +1,10 @@
-// 驴充充支付宝小程序专属去广告脚本（参考 xingjiu29/Cainiao 思路）
+// 驴充充支付宝小程序开屏与灯火广告净化（参考 xingjiu29/Cainiao 思路）
 // 仅针对驴充充支付宝小程序 AppID: 2018100261563741
 
 const LVCC_APP_ID = "2018100261563741";
 const CDP_EMPTY_PB = "\x08\x01\x12\x041000\x1a\x06\u6210\u529F\x20\x00\x28\x00\x30\x00";
 const XLIGHT_EMPTY_JSON =
   '{"adList":[],"pagingParam":{"hasNext":false},"retCode":"106","retMsg":"adslot disable"}';
-const LVCC_AD_EMPTY_JSON = '{"code":200,"data":[],"success":true,"message":"成功"}';
-const LVCC_OK_EMPTY_JSON = '{"code":200,"data":null,"success":true,"message":"成功"}';
 
 function getHeader(headers, name) {
   if (!headers || typeof headers !== "object") return "";
@@ -60,19 +58,6 @@ function respond(status, contentType, body, extraHeaders) {
 
 (function main() {
   try {
-    const url = typeof $request !== "undefined" && $request.url ? String($request.url) : "";
-    if (!url) return $done({});
-
-    // 1. 驴充充自家广告接口（返回标准空列表 JSON）
-    if (/^https?:\/\/appapi\.lvcchong\.com\/appBaseApi\/getByAdvertisementManage/i.test(url)) {
-      return respond(200, "application/json; charset=utf-8", LVCC_AD_EMPTY_JSON);
-    }
-    if (
-      /^https?:\/\/appapi\.lvcchong\.com\/appBaseApi\/insertAdvertisementDisplayLimit/i.test(url)
-    ) {
-      return respond(200, "application/json; charset=utf-8", LVCC_OK_EMPTY_JSON);
-    }
-
     const headers = typeof $request !== "undefined" ? $request.headers : null;
     const opType = getHeader(headers, "operation-type").toLowerCase();
     if (!opType) return $done({});
@@ -80,7 +65,7 @@ function respond(status, contentType, body, extraHeaders) {
     const body = typeof $request !== "undefined" ? $request.body : null;
     if (!isLvccRequest(headers, body)) return $done({});
 
-    // 2. 驴充充灯火开屏广告（xlightPlugin / xlightDirectPlugin）
+    // 1. 驴充充灯火开屏广告（xlightPlugin / xlightDirectPlugin）
     if (opType === "com.alipay.adexchange.ad.facade.xlightplugin") {
       if (getHeader(headers, "content-type").toLowerCase().includes("rpc-ext")) {
         return respond(200, "text/plain; charset=utf-8", "", { "Result-Status": "1002" });
@@ -94,12 +79,12 @@ function respond(status, contentType, body, extraHeaders) {
       return respond(200, "text/plain; charset=utf-8", "", { "Result-Status": "1002" });
     }
 
-    // 3. 驴充充红包弹窗预查询（inflow.preconsult）
+    // 2. 驴充充红包弹窗预查询（inflow.preconsult）
     if (opType === "alipay.indflow.ad.inflow.preconsult") {
       return respond(200, "text/plain; charset=utf-8", "", { "Result-Status": "1002" });
     }
 
-    // 4. 驴充充开屏展位查询（MINI_APP_OPENSCREEN）
+    // 3. 驴充充开屏展位查询（MINI_APP_OPENSCREEN）
     if (opType === "alipay.cdp.space.querybyspacecode4pb") {
       const spaceCode = getHeader(headers, "spacecode");
       if (
