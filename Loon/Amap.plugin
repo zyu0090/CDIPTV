@@ -5,7 +5,7 @@
 #!openUrl = https://apps.apple.com/app/id461703208
 #!icon = https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Icon/App/amap.png
 #!tag = 去广告
-#!date = 2026-12-27 16:00:00
+#!date = 2026-12-27 16:10:00
 
 [Rule]
 DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
@@ -15,6 +15,8 @@ DOMAIN-SUFFIX, optimus-ads.amap.com, DIRECT
 ^https?:\/\/.*\.amap\.com\/ws\/aos\/alimama\/splash_screen reject-200
 # 首页底部信息流
 ^https?:\/\/.*\.amap\.com\/v\d\/ai_rec\/ reject-dict
+# 首页顶部悬浮推广条与 AI 推荐卡片资源
+^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/main-page-(?:assets|aiqs) reject-dict
 # 路线规划下方广告
 ^https?:\/\/.*\.amap\.com\/ws\/faas\/amap-navigation\/card-service-route-plan\? reject-dict
 # Tip 请求
