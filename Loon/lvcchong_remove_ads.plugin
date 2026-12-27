@@ -1,11 +1,11 @@
 #!name = 驴充充去广告
-#!desc = 仅针对驴充充支付宝小程序（AppID: 2018100261563741）；拦截灯火开屏广告、红包弹窗预查询及智数星球聚合广告
+#!desc = 过滤驴充充支付宝小程序开屏广告
 #!author = zyu0090[https://github.com/zyu0090]
 #!homepage = https://github.com/zyu0090/CDIPTV
 #!icon = https://www.lbbtech.com/AppUpload/Image/d685d22b94d5473e8c9c1103616271f0.png
 #!tag = 去广告
 #!loon_version = 3.5.4(1028)
-#!date = 2026-12-27 15:35:00
+#!date = 2026-12-27 15:40:00
 
 [Rule]
 # 支付宝 HTTPDNS / 私有长连接 / QUIC 降级回标准 HTTPS（确保 mobilegw/mgw.htm 进入 MITM）
