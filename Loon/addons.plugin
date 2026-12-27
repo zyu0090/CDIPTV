@@ -3,8 +3,11 @@
 #!author = zyu0090[https://github.com/zyu0090]
 #!tag = 去广告
 #!homepage = https://github.com/zyu0090/CDIPTV
-#!date = 2026-12-27 14:32:00
+#!date = 2026-12-27 14:37:00
 
 [Rule]
 # 智数星球聚合广告（驴充充等微信/支付宝小程序开屏、插屏、支付后广告）
 DOMAIN-SUFFIX,zhishustar.com,REJECT
+
+[MitM]
+hostname = appapi.lvcchong.com
