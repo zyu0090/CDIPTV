@@ -67,7 +67,15 @@ function respond(status, contentType, body, extraHeaders) {
       return respond(200, "text/plain; charset=utf-8", "", { "Result-Status": "1002" });
     }
 
-    // 2. 支付宝小程序开屏展位查询（通用 MINI_APP_OPENSCREEN + 驴充充 AppID 展位）
+    // 2. 驴充充小程序广告预查询（省去约 770 ms 上游等待）
+    if (opType === "alipay.indflow.ad.inflow.preconsult") {
+      const nbAppId = getHeader(headers, "nbappid");
+      if (nbAppId === "2018100261563741") {
+        return respond(200, "text/plain; charset=utf-8", "", { "Result-Status": "1002" });
+      }
+    }
+
+    // 3. 支付宝小程序开屏展位查询（通用 MINI_APP_OPENSCREEN + 驴充充 AppID 展位）
     if (opType === "alipay.cdp.space.querybyspacecode4pb") {
       const body = typeof $request !== "undefined" ? $request.body : null;
       if (

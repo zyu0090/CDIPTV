@@ -1,13 +1,13 @@
 #!name = 驴充充去广告
-#!desc = 适配驴充充支付宝小程序（AppID: 2018100261563741）；参考 xingjiu29/Cainiao 思路，降级支付宝私有长连接/QUIC 并拦截小程序灯火开屏广告、自家弹窗广告及智数星球聚合广告
+#!desc = 适配驴充充支付宝小程序（AppID: 2018100261563741）；参考 xingjiu29/Cainiao 思路，降级支付宝私有长连接/QUIC 并拦截小程序灯火开屏广告、自家弹窗广告及智数星球聚合广告（放行 mobilegw-sibling 以保持搜索速度）
 #!author = zyu0090[https://github.com/zyu0090]
 #!homepage = https://github.com/zyu0090/CDIPTV
 #!tag = 去广告
 #!loon_version = 3.5.4(1028)
-#!date = 2026-12-27 15:20:00
+#!date = 2026-12-27 15:23:00
 
 [Rule]
-# 支付宝 HTTPDNS / 私有长连接 / QUIC 降级回标准 HTTPS（使 mobilegw.alipay.com/mgw.htm 可被 MITM）
+# 支付宝 HTTPDNS / 私有长连接 / QUIC 降级回标准 HTTPS（仅降级 mobilegw，放行 mobilegw-sibling 以提速搜索）
 DOMAIN, amdc.alipay.com, REJECT-NO-DROP
 DOMAIN, amdc.alipay.com.cn, REJECT-NO-DROP
 DOMAIN, amdc-sibling.alipay.com.cn, REJECT-NO-DROP
@@ -17,10 +17,8 @@ DOMAIN, mugw.alipay.com, REJECT-NO-DROP
 DOMAIN, aquic.alipay.com, REJECT-NO-DROP
 DOMAIN, streamgw-quic.alipay.com, REJECT-NO-DROP
 AND, ((DOMAIN, mobilegw.alipay.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
-AND, ((DOMAIN, mobilegw-sibling.alipay.com), (PROTOCOL, QUIC)), REJECT-NO-DROP
 AND, ((DOMAIN, mobilegw.alipay.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
-AND, ((DOMAIN, mobilegw-sibling.alipay.com), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
-# 封堵支付宝内置/缓存的纯 IP 非 HTTPS(MMTP) 与 QUIC 443 直连，彻底逼回标准 HTTPS mobilegw/mgw.htm
+# 封堵支付宝内置/缓存的纯 IP 非 HTTPS(MMTP) 与 QUIC 443 直连，逼回标准 HTTPS mobilegw/mgw.htm
 AND, ((IP-CIDR, 203.209.224.0/19, no-resolve), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
 AND, ((IP-CIDR, 110.75.255.0/24, no-resolve), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
 AND, ((IP-CIDR, 119.42.231.0/24, no-resolve), (DEST-PORT, 443), (NOT, ((PROTOCOL, HTTPS)))), REJECT-NO-DROP
@@ -41,13 +39,13 @@ DOMAIN, appapi.lvcchong.com, DIRECT
 
 [Rewrite]
 # 阻止 mobilegw 升级回 HTTP/3 (QUIC)
-^https?:\/\/mobilegw(?:-sibling)?\.alipay\.com\/mgw\.htm response-header-replace Alt-Svc clear
+^https?:\/\/mobilegw\.alipay\.com\/mgw\.htm response-header-replace Alt-Svc clear
 # 驴充充自家开屏/弹窗广告下发与展示计数
 ^https?:\/\/appapi\.lvcchong\.com\/appBaseApi\/getByAdvertisementManage reject-dict
 ^https?:\/\/appapi\.lvcchong\.com\/appBaseApi\/insertAdvertisementDisplayLimit reject-dict
 
 [Script]
-http-request ^https?:\/\/mobilegw(?:-sibling)?\.alipay\.com\/mgw\.htm(\?|$) script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/lvcchong_remove_ads.js, requires-body=true, timeout=10, tag=驴充充-支付宝小程序开屏与灯火广告净化
+http-request ^https?:\/\/mobilegw\.alipay\.com\/mgw\.htm(\?|$) script-path=https://raw.githubusercontent.com/zyu0090/CDIPTV/refs/heads/main/Loon/lvcchong_remove_ads.js, requires-body=true, timeout=10, tag=驴充充-支付宝小程序开屏与灯火广告净化
 
 [MitM]
-hostname = mobilegw.alipay.com, mobilegw-sibling.alipay.com, appapi.lvcchong.com
+hostname = mobilegw.alipay.com, appapi.lvcchong.com
