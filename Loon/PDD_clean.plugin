@@ -5,26 +5,17 @@
 #!openUrl = https://apps.apple.com/app/id1044283059
 #!icon = https://cdn.pinduoduo.com/upload/home/img/common/pdd_logo_v2.png
 #!tag = 去广告
-#!date = 2026-12-27 22:55:00
+#!date = 2026-12-28 22:12:00
 
 [Rule]
-# 拼多多私有 HTTPDNS（用 REJECT-NO-DROP 立即拒绝，避免被 HTTPDNS拦截器 REJECT-DROP 卡死 4.9s）
-# 注意：在 Loon 插件列表中需排在 HTTPDNS拦截器 之前
-IP-CIDR, 114.110.96.0/23, REJECT-NO-DROP, no-resolve
-IP-CIDR, 101.35.204.35/32, REJECT-NO-DROP, no-resolve
-IP-CIDR, 101.35.212.35/32, REJECT-NO-DROP, no-resolve
-IP-CIDR, 81.69.130.131/32, REJECT-NO-DROP, no-resolve
-IP-CIDR, 81.69.130.121/32, REJECT-NO-DROP, no-resolve
-IP-CIDR, 121.5.84.85/32, REJECT-NO-DROP, no-resolve
-
-# 拼多多埋点与 APM 性能日志（零 MITM，不影响购物/支付/物流）
-DOMAIN, th.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, th-a.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, th-b.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, th.yangkeduo.com, REJECT-NO-DROP
-DOMAIN, ta.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, ta-a.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, ta.yangkeduo.com, REJECT-NO-DROP
-DOMAIN, abtk.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, apm.pinduoduo.com, REJECT-NO-DROP
-DOMAIN, apm-a.pinduoduo.com, REJECT-NO-DROP
+# 拼多多埋点与 APM 性能日志（零 MITM，0ms 本地 DNS-REJECT，不影响购物/支付/物流）
+DOMAIN, th.pinduoduo.com, REJECT
+DOMAIN, th-a.pinduoduo.com, REJECT
+DOMAIN, th-b.pinduoduo.com, REJECT
+DOMAIN, th.yangkeduo.com, REJECT
+DOMAIN, ta.pinduoduo.com, REJECT
+DOMAIN, ta-a.pinduoduo.com, REJECT
+DOMAIN, ta.yangkeduo.com, REJECT
+DOMAIN, abtk.pinduoduo.com, REJECT
+DOMAIN, apm.pinduoduo.com, REJECT
+DOMAIN, apm-a.pinduoduo.com, REJECT
